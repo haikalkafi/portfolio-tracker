@@ -6,7 +6,7 @@
 // ---- API URL ----
 // Ganti dengan URL DEPLOYMENT Apps Script-mu (tanpa query). Contoh:
 // https://abc123.script.google.com/macros/exec
-var API_URL = 'GANTI_URL_DEPLOYMENT_ANDA';
+var API_URL = 'https://script.google.com/macros/s/AKfycbyk8RMbrzTBN1LMEyCQpMaIKSwHRpkNyqjILdTPcGEC4vIXH98mAJRaBpg7zqucK90/exec';
 
 // ---- KATA SANDI Pribadi (opsional, keamanan) ----
 // Kosongkan string di bawah ini kalau mau API tetap publik sementara.
