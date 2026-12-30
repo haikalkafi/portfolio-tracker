@@ -23,9 +23,13 @@ var SECRET = '';
 
 // ---- State ---- // build-refresh-marker
 var currency = 'IDR'; // 'IDR' | 'USD' (GLOBAL toggle)
+var privateMode = false; // 🔒 tutup nominal saldo → tampilkan 'Rp ***'
 var chart = null;
 var donut = null;
 var histData = []; // [{date, total}] dalam IDR base (dari backend)
+
+// Restore mode private dari penyimpanan lokal (agar tetap aktif saat reload)
+try { privateMode = localStorage.getItem('privateMode') === 'true'; } catch (e) {}
 
 // ============================================================
 // Format nilai sesuai toggle
@@ -35,6 +39,8 @@ function fmt(n) {
   var usd = currency === 'USD';
   var val = usd ? n / RATE : n;
   if (val < 0) val = -Math.round(Math.abs(val)); // hindari desimal negatif
+  // 🔒 mode private: tutup nominal saldo → tampilkan 'Rp ***' / '$ ***'
+  if (privateMode) return usd ? '$ ***' : 'Rp ***';
   if (usd) {
     return '$' + val.toLocaleString('en-US', { maximumFractionDigits: 2 });
   }
@@ -50,11 +56,17 @@ function sign(n) { return n > 0 ? '+' : ''; }
 // ============================================================
 // Fetch
 // ============================================================
-async function api(action) {
+async function api(action, payload) {
   var sep = API_URL.indexOf('?') >= 0 ? '&' : '?';
   var url = API_URL + sep + 'action=' + encodeURIComponent(action);
   // kata sandi pribadi (optional) — dilekatkan otomatis tiap request
   if (SECRET) url += '&secret=' + encodeURIComponent(SECRET);
+  // payload (opsional) — dipakai untuk aksi WRITE (add), dilekatkan sebagai query params
+  if (payload) {
+    var pairs = [];
+    for (var k in payload) pairs.push(k + '=' + encodeURIComponent(payload[k]));
+    url += '&' + pairs.join('&');
+  }
   var res = await fetch(url);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
@@ -280,6 +292,24 @@ document.getElementById('currencyToggle').addEventListener('click', function () 
 });
 
 // ============================================================
+// Mode Private: tutup nominal saldo (tampilkan 'Rp ***')
+// ============================================================
+function applyPrivacy() {
+  var btn = document.getElementById('privacyToggle');
+  if (privateMode) { btn.querySelector('#privacyIcon').textContent = '👁'; btn.querySelector('#privacyText').textContent = 'TAMPILKAN'; }
+  else { btn.querySelector('#privacyIcon').textContent = '🔒'; btn.querySelector('#privacyText').textContent = 'PRIBADI'; }
+}
+document.getElementById('privacyToggle').addEventListener('click', function () {
+  privateMode = !privateMode;
+  try { localStorage.setItem('privateMode', privateMode ? 'true' : 'false'); } catch (e) {}
+  applyPrivacy();
+  renderSummary();
+  renderWatchlist(window.__P.watchlist);
+  renderAllocation(window.__P);
+  renderChart();
+});
+
+// ============================================================
 // Range buttons
 // ============================================================
 document.getElementById('rangeButtons').addEventListener('click', function (e) {
@@ -314,13 +344,10 @@ if (form) {
     var currency = f('fBroker').value;
     var type = f('fType').value;
 
-    // hitung total otomatis (harga native asset)
-    var cur = ASSET_META[asset.toUpperCase()] || 'IDR';
-    var autoValue = qty * price;
-    if (!f('fValue') || parseFloat(f('fValue')) <= 0) {
-      document.getElementById('fValue').value = autoValue.toLocaleString('id-ID');
-    }
-    var value = parseFloat(f('fValue')) || (autoValue || 0);
+    // total otomatis = qty × harga (native asset). User masih bisa ganti manual di field Total.
+    var value = (f('fValue') && parseFloat(f('fValue')) > 0)
+      ? parseFloat(f('fValue'))
+      : (qty * price);
 
     try {
       var res = await api('add', { broker: currency, type: type, asset: asset, qty: qty, price: price, value: value });

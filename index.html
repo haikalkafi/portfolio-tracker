@@ -15,6 +15,10 @@
       <span class="title">PORTO · DASHBOARD</span>
     </div>
     <div class="topbar-right">
+      <button id="privacyToggle" class="currency-btn" title="Sembunyikan nominal saldo (tutup Rp/USD)">
+        <span id="privacyIcon">🔒</span>
+        <span id="privacyText">PRIBADI</span>
+      </button>
       <button id="currencyToggle" class="currency-btn" title="Ganti mata uang (global)">
         <span id="currencyFlag">🇮🇩</span>
         <span id="currencyCode">IDR</span>
@@ -130,6 +134,9 @@
       <button type="submit" class="submit-btn">Simpan</button>
     </form>
   </section>
+
+  <!-- Toast notifikasi (sukses/error setelah submit) -->
+  <div id="toast" class="toast">—</div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
