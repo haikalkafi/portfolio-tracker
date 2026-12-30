@@ -1,0 +1,7 @@
+# Kode backend Apps Script sudah "tinggal" di editor Apps Script (dan URL-nya ter-deploy).
+# Tidak perlu di-upload ke GitHub — cukup frontend + README yang dipakai GitHub Pages.
+# (Code.gs berisi spreadsheet ID & logika scraper, jadi lebih aman kalau nggak di-commit.)
+backend/Code.gs
+
+# File log / hasil sementara kalau nanti ada
+*.log

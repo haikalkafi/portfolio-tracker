@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Investment Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Currency toggle (global) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">📊</span>
+      <span class="title">PORTO · DASHBOARD</span>
+    </div>
+    <div class="topbar-right">
+      <button id="currencyToggle" class="currency-btn" title="Ganti mata uang (global)">
+        <span id="currencyFlag">🇮🇩</span>
+        <span id="currencyCode">IDR</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary -->
+    <section class="summary">
+      <div class="card">
+        <label>Invested (1 Jan)</label>
+        <div id="invested" class="big">—</div>
+      </div>
+      <div class="card">
+        <label>Total Equity</label>
+        <div id="equity" class="big">—</div>
+      </div>
+      <div class="card">
+        <label>P&amp;L</label>
+        <div id="pl" class="big pl">—</div>
+        <div id="plPct" class="sub">—</div>
+      </div>
+      <div class="card">
+        <label>USD/IDR</label>
+        <div id="rate" class="big">—</div>
+      </div>
+    </section>
+
+    <!-- Watchlist -->
+    <section class="card watchlist-card">
+      <h2 class="card-title">WATCHLIST</h2>
+      <div id="watchlist" class="watchlist-grid">
+        <div class="loading">Memuat harga live…</div>
+      </div>
+    </section>
+
+    <!-- Asset Position -->
+    <section class="card">
+      <h2 class="card-title">Asset Position</h2>
+      <table class="pos-table">
+        <thead><tr><th>ASSET</th><th>ALLOCATION</th><th>VALUE</th></tr></thead>
+        <tbody id="allocation"></tbody>
+      </table>
+    </section>
+
+    <!-- Graphics -->
+    <section class="card graph-card">
+      <div class="graph-header">
+        <h2 class="card-title">GRAPHICS</h2>
+        <div id="rangeButtons" class="range-buttons">
+          <button class="range-btn active" data-range="1D">1D</button>
+          <button class="range-btn" data-range="3D">3D</button>
+          <button class="range-btn active" data-range="7D">7D</button>
+          <button class="range-btn" data-range="1M">1M</button>
+          <button class="range-btn" data-range="3M">3M</button>
+          <button class="range-btn" data-range="6M">6M</button>
+          <button class="range-btn" data-range="1Y">1Y</button>
+          <button class="range-btn" data-range="3Y">3Y</button>
+          <button class="range-btn" data-range="5Y">5Y</button>
+          <button class="range-btn" data-range="YTD">YTD</button>
+          <button class="range-btn" data-range="ALL">ALL</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+        <div id="chartLoading" class="chart-loading">Memuat grafik…</div>
+      </div>
+    </section>
+
+    <!-- Donut -->
+    <section class="card donut-card">
+      <h2 class="card-title">Top Aset</h2>
+      <div class="donut-wrap">
+        <canvas id="donut"></canvas>
+        <div id="donutLegend" class="donut-legend"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Manual transaction form -->
+  <section class="card form-card">
+    <h2 class="card-title">Input Transaksi <span class="badge">manual</span></h2>
+    <form id="txForm">
+      <div class="form-grid">
+        <label>Tanggal
+          <input type="date" id="fDate" required>
+        </label>
+        <label>Broker
+          <select id="fBroker">
+            <option>Stockbit</option><option>Pluang</option>
+            <option>Binance</option><option>Tring</option><option>Lainnya</option>
+          </select>
+        </label>
+        <label>Tipe
+          <select id="fType">
+            <option>BUY</option><option>SELL</option><option>DIVIDEND</option>
+          </select>
+        </label>
+        <label>Aset
+          <input type="text" id="fAsset" placeholder="IDX:BMRI / NVDA / BTC-USD" required>
+        </label>
+        <label>Jumlah
+          <input type="number" step="any" id="fQty" required>
+        </label>
+        <label>Harga
+          <input type="number" step="any" id="fPrice" required>
+        </label>
+        <label>Total (opsional)
+          <input type="number" step="any" id="fValue">
+        </label>
+      </div>
+      <button type="submit" class="submit-btn">Simpan</button>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
