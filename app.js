@@ -21,7 +21,7 @@ var SECRET = '';
   } catch (e) {}
 })();
 
-// ---- State ----
+// ---- State ---- // build-refresh-marker
 var currency = 'IDR'; // 'IDR' | 'USD' (GLOBAL toggle)
 var chart = null;
 var donut = null;
