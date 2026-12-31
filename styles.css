@@ -80,6 +80,8 @@ body {
 .currency-btn:hover { border-color: var(--accent); }
 .currency-btn:active { transform: scale(.96); }
 .currency-btn .currency-btn--active { color: var(--accent); }
+/* Mode private aktif → tombol merah (tutup nominal saldo) */
+.currency-btn.privacy-active { border-color: var(--red); color: var(--red); }
 
 /* ---------- Layout ---------- */
 .container {

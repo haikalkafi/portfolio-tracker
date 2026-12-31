@@ -296,8 +296,8 @@ document.getElementById('currencyToggle').addEventListener('click', function () 
 // ============================================================
 function applyPrivacy() {
   var btn = document.getElementById('privacyToggle');
-  if (privateMode) { btn.querySelector('#privacyIcon').textContent = '👁'; btn.querySelector('#privacyText').textContent = 'TAMPILKAN'; }
-  else { btn.querySelector('#privacyIcon').textContent = '🔒'; btn.querySelector('#privacyText').textContent = 'PRIBADI'; }
+  if (privateMode) { btn.classList.add('privacy-active'); btn.querySelector('#privacyIcon').textContent = '👁'; btn.querySelector('#privacyText').textContent = 'TAMPILKAN'; }
+  else { btn.classList.remove('privacy-active'); btn.querySelector('#privacyIcon').textContent = '🔒'; btn.querySelector('#privacyText').textContent = 'PRIBADI'; }
 }
 document.getElementById('privacyToggle').addEventListener('click', function () {
   privateMode = !privateMode;
