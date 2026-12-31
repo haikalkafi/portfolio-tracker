@@ -175,6 +175,11 @@ body {
   font-size: 12px;
   font-weight: 600;
 }
+.watch-item .w-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
 .pos-up { color: var(--green); }
 .pos-down { color: var(--red); }
 .pos-flat { color: var(--muted); }

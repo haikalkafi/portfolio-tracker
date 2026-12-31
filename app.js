@@ -113,10 +113,12 @@ function renderWatchlist(list) {
   for (var i = 0; i < list.length; i++) {
     var w = list[i];
     var showPrice = currency === 'IDR' ? w.price : w.priceLocal;
+    var showVal = (w.value && isFinite(w.value)) ? fmt(w.value) : '—';
     html += '<div class="watch-item">' +
       '<div class="w-sym">' + w.symbol + '</div>' +
       '<div class="w-name">' + w.name + '</div>' +
       '<div class="w-price">' + fmt(showPrice) + '</div>' +
+      '<div class="w-val">' + showVal + '</div>' +
       '</div>';
   }
   box.innerHTML = html;
@@ -351,7 +353,9 @@ if (form) {
 
     try {
       var res = await api('add', { broker: currency, type: type, asset: asset, qty: qty, price: price, value: value });
-      toast(res.msg || 'Tercatat ✓', true);
+      console.debug('[add]', '=>', res); // debug: lihat apa yang balik backend
+      if (res && res.error) { toast('Gagal: ' + res.error, false); }
+      else { toast(res && res.msg ? res.msg : 'Tercatat ✓', true); }
       form.reset();
       document.getElementById('fDate').value = new Date().toISOString().slice(0, 10);
       await loadAll();
